@@ -69,7 +69,14 @@ def validate_exp03():
         atol=1e-3,
     )
 
-    print("  [OK] Exp 3 cross-site ANOVA values verified")
+    supp_path = ROOT_DIR / "results/exp03/supplementary/exp03_temporal_descriptors_169.csv"
+    assert supp_path.exists(), f"Missing {supp_path}"
+    s_df = pd.read_csv(supp_path)
+    assert len(s_df) == 169, f"Expected 169 temporal descriptor rows, got {len(s_df)}"
+    assert s_df["feature"].nunique() == 169, f"Expected 169 unique descriptors, got {s_df['feature'].nunique()}"
+    assert int(s_df["significant"].sum()) == 23, f"Expected 23 BH-FDR significant rows, got {int(s_df['significant'].sum())}"
+
+    print("  [OK] Exp 3 cross-site ANOVA and 169 temporal descriptor values verified")
 
 
 def validate_exp04():
@@ -200,6 +207,15 @@ def validate_exp09():
     c_df = pd.read_csv(canon_path)
     assert len(c_df) == 42, f"Expected 42 canonical model rows, got {len(c_df)}"
     assert (c_df["n_folds"] == 7).all(), "All canonical rows must have n_folds=7"
+
+    # Validate Exp09 35-row publication matrix
+    supp35_path = ROOT_DIR / "results/exp09/supplementary/classical_ml_loso_matrix_35rows.csv"
+    assert supp35_path.exists(), f"Missing {supp35_path}"
+    s35_df = pd.read_csv(supp35_path)
+    assert len(s35_df) == 35, f"Expected 35 publication rows, got {len(s35_df)}"
+    assert s35_df["family"].nunique() == 5, f"Expected 5 families, got {s35_df['family'].nunique()}"
+    assert (s35_df.groupby("family")["model"].nunique() == 7).all(), "Each family must have 7 models"
+    assert (s35_df["family"] == "Phenotype_NoIQ").sum() == 0, "Phenotype_NoIQ must be excluded from 35-row matrix"
 
     # Validate Exp09 family winners
     winners_path = ROOT_DIR / "results/exp09/classical_ml_family_summary.csv"
