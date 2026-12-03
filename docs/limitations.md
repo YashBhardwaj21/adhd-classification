@@ -25,7 +25,7 @@ In Experiment 06, semi-supervised self-training and ensemble consensus generated
 Cross-site scanner variations exert massive statistical effects on resting-state connectomes ($F > 4600$, $p < 10^{-15}$). Although ComBat harmonization reduces site prediction accuracy from 58.64% to 31.29% (balanced accuracy: 50.19% to 23.56%), residual site-specific noise and batch differences persist across international imaging centers.
 
 ### 7. Heterogeneous Cohorts, Atlases, and Representations
-The study spans multiple atlases (CC200 with 190 ROIs, AAL-116 with 116 ROIs, and raw 4D voxel volumes) and distinct graph representations (MST+PT at density 0.20, proportional threshold at density 0.15, and top-10% positive thresholding). The three tracks are methodologically independent and must not be treated as a single unified benchmark.
+The study spans multiple atlases (CC200 with 190 ROIs and AAL-116 with 116 ROIs) and distinct graph representations (MST+PT at density 0.20, proportional threshold at density 0.15, 90th-percentile nonzero $|FC|$ binary thresholding without self-loops for Exp 09 classical graph descriptors, and 90th-percentile signed upper-triangle normalized FC thresholding with self-loops for Exp 09 GNNs). The three tracks are methodologically independent and must not be treated as a single unified benchmark.
 
 ### 8. Non-Nested GNN Representation Selection
 The connectivity-row representation was selected in a prior exploratory comparison using the seven-site cohort (connectivity: AUC = 0.5497 vs. identity: AUC = 0.5350 vs. strength: AUC = 0.5227) and was therefore non-nested relative to the final LOSO evaluation. In contrast, classical baseline feature selection was strictly nested inside each training fold.

@@ -77,23 +77,29 @@ Systematic code and execution audits identified and corrected several discrepanc
 - *Historical Draft Claim*: $d_{ij} = \sqrt{2(1 - r_{ij})}$.
 - *Audited Execution Reality*: Distance is defined as $d_{ij} = 1 - |r_{ij}|$ to accommodate positive and negative correlations while prioritizing strong absolute couplings for Kruskal's MST.
 
-### Experiment 06: Procedure I Confidence Threshold
-- *Historical Draft Claim*: Posterior confidence threshold $\tau = 0.85$.
-- *Audited Execution Reality*: The actual executed self-training code applied a threshold of $\tau = 0.75$, yielding 552 pseudo-labels.
+### Experiment 02 & 03: Signed Null Model and Production Realizations
+- **Weight-Redistribution Null Model**: `src/exp02/signed_null_model.py` (`null_model_und_sign_fixed`) performs sign- and strength-constrained weight redistribution (`wei_freq = 0.1`) over the observed positive and negative binary adjacency masks. `src/exp02/signed_edge_rewiring.py` (`randmio_und_signed_fast`) is a standalone Numba-accelerated edge-rewiring benchmark module.
+- **Production Null Count**: The production Exp 03 extraction pipeline (`PIPELINE_CONFIG` / `process_window()` in `notebooks/exp03/dynamic_graph_features_diagnosis_effects.ipynb`) computes `FINAL_N_NULLS = 10` null realizations per window across 31,060 windows.
+- **Temporal Descriptor Tables**: `results/exp03/` stores the 11 canonical window/site summary descriptors (`dynamic_feature_statistics.csv`, `site_effect_anova.csv`) and the 764-subject summary (`subject_graph_feature_summary.csv`), while the 169 temporal-descriptor statistical evaluation resides in the executed outputs of `notebooks/exp05/dynamic_state_discovery.ipynb`.
 
-### Experiment 07: Architecture and Graph Parameters
-- *Nominal Density*: 15% proportional thresholding (nominal density 0.15).
-- *Quantum Layer Count*: Configured with $N_{\text{layers}} = 1$ (1 variational layer, 18 trainable parameters), rather than 2 layers.
-- *Node Feature Dimension*: $d = 117$ composed of 116 signed Pearson correlation values plus 1 normalized unweighted degree feature ($\text{degree} / 116$).
-- *Message Passing*: Message passing across graph convolution layers is strictly **unweighted**; stored correlation weights are not consumed as convolution edge weights.
+### Experiment 04: Covariate Handling
+- Exp 04 statistical models use `site`, `Age`, `Gender` (mode-imputed for 1 missing subject across 764 subjects), and binary diagnosis (`label_binary` / `DIAGNOSIS`). `Handedness` is retained in the subject metadata table only and does not enter ComBat or statistical models.
 
-### Experiment 08: Imaging Modality
-- *Historical Draft Claim*: T1-weighted structural MRI inputs.
-- *Audited Execution Reality*: Volumetric 3D CNN and NeuroSTORM models process 4D functional BOLD volumes ($99 \times 117 \times 95 \times 25$).
+### Experiment 06 & 07: Cohort Inputs and Evaluation Artifacts
+- `notebooks/exp06/semi_supervised_pseudolabeling.ipynb` contains exploratory atlas-extraction and semi-supervised workflows, while Exp 07 consumes the external `(875, 6670)` AAL-116 feature arrays (`X_combined_full.npy`, `y_combined.npy`, `subjects_combined.npy`).
+- `src/exp07/quantum_models/qgcnn_training.py` writes training/validation history (`quantum_history.json`) and checkpoints; the archived 33-subject held-out test metrics are stored in `results/exp07/gcn_qgcnn_test_results.json`.
+- **Exp 07 Graph & Training Contract**: `src/exp07/utils/graph_utils.py` zeroes matrix diagonals and stores no self-loops in `edge_index`; `src/exp07/utils/training_utils.py` uses unweighted `CrossEntropyLoss` and infers compute device from model parameters; both `gcn_training.py` and `qgcnn_training.py` use `ReduceLROnPlateau`.
 
-### Experiment 09: Threshold and Message Passing Semantics
-- *Threshold Formulation*: Top-10% positive FC percentile threshold applied to upper-triangle signed Pearson correlation values with self-loops.
-- *Message Passing Semantics*: Signed correlation values are stored in `edge_attr`. GCN consumes them as message-passing `edge_weight`; GAT, GraphSAGE, and GIN pass unweighted `edge_index`.
+### Experiment 08: Archived Exploratory Volumetric & Temporal Baselines
+- Exploratory volumetric 3D CNN, NeuroSTORM (4D functional BOLD volumes, $99 \times 117 \times 95 \times 25$), and temporal graph notebooks, source files, and outputs are archived in [`archive/exploratory_volumetric/`](../archive/exploratory_volumetric/).
+
+### Experiment 09: Inputs, Graph Constructions, and Reporting Conventions
+- **Inputs**: Exp 09 loads unharmonized normalized CC200 FC matrices (`X_fc_norm.npy`, 497 subjects, 7 sites) and 3 phenotypic features (`Age`, `Gender`, `Handedness`). Upstream representation-comparison summaries include both raw and ComBat-harmonized classical variants.
+- **Two Graph Constructions**:
+  1. Classical graph descriptors: unweighted binary graphs thresholded at the 90th percentile of nonzero `|X_fc_norm|` without self-loops.
+  2. GNN population graphs: thresholded at the 90th percentile of signed upper-triangle `X_fc_norm` values with self-loops, 190-dim normalized FC node features (matrix diagonal retained in `build_pyg_data`), and stored signed `edge_attr` passed as `edge_weight` to GCN only (GAT, GraphSAGE, and GIN use unweighted `edge_index`).
+- **Standard Deviation Convention**: `results/exp09/gnn_loso_summary_statistics.csv` reports sample SD (`ddof=1`), whereas `configs/exp09/gnn_configuration.json` records population SD (`ddof=0`) alongside `paper_reported_std_auc` (`ddof=1`).
+- **Frozen Execution Records**: `notebooks/exp09/loso_classical_ml_baselines.ipynb` and `notebooks/exp09/loso_gnn_population_graphs.ipynb` are preserved as frozen historical execution records alongside the canonical tables in `results/exp09/`.
 
 ---
 
@@ -112,7 +118,7 @@ The top-10% positive FC threshold in Experiment 09 represents a **recovered hist
 The following artifacts cannot be redistributed or reconstructed from the public repository:
 - **Raw Imaging Data**: Raw 4D BOLD NIfTI files (>120 GB) governed by ADHD-200 distribution terms.
 - **Combined Training Arrays (Exp 07)**: `X_combined_full.npy`, `y_combined.npy`, `subjects_combined.npy` (875 subjects).
-- **Deep Learning Checkpoints**: Checkpoint weights for Classical GCN, QGCNN, and NeuroSTORM.
+- **Deep Learning Checkpoints**: Checkpoint weights for Classical GCN and QGCNN (and archived NeuroSTORM).
 - **Intermediate Feature Parquets (Exp 09)**: `w1_pheno_features.parquet`, `w1_graph_features.parquet`.
 
 ---
@@ -149,9 +155,6 @@ The canonical artifact manifest ([`results/manifest.csv`](../results/manifest.cs
 | [`results/exp07/experiment_report.md`](../results/exp07/experiment_report.md) | EXP07 | AAL-116 | 33 | Archived | `b0faed59418fe12b73e82c40e1f3424b1df1fbcb358800e5f05f9afec35ca20e` |
 | [`results/exp07/pseudolabel_provenance.json`](../results/exp07/pseudolabel_provenance.json) | EXP07 | AAL-116 | 875 | Reported | `e986669988ae8631b754e09ef86f6662e6ffdf4c6dbc565595429bed34a8038b` |
 | [`results/exp07/clean_cohort_lineage.csv`](../results/exp07/clean_cohort_lineage.csv) | EXP07 | AAL-116 | 391 | Provenance | `e865a5754b8ea9c3e69467293648b47fd28b76875d026676c472e14bbfc2f254` |
-| [`results/exp08/baseline_model_results.json`](../results/exp08/baseline_model_results.json) | EXP08 | ADHD-200 (Volumetric) | 626 | Reported | `46c22ef7b319099944f88f9b599c0dcff07757cf5fa67fd72c6bc6e4754b4a2d` |
-| [`results/exp08/baseline_model_results.json`](../results/exp08/baseline_model_results.json) | EXP08 | CC200 (Temporal) | 764 | Reported | `46c22ef7b319099944f88f9b599c0dcff07757cf5fa67fd72c6bc6e4754b4a2d` |
-| [`results/exp08/neurostorm_evaluation_summary.png`](../results/exp08/neurostorm_evaluation_summary.png) | EXP08 | ADHD-200 (Volumetric) | 626 | Reported | `057f889e43df1a482aff215d17ab3706dfc316406550ed2393be3d9e272be522` |
 | [`results/exp09/gnn_loso_fold_results.csv`](../results/exp09/gnn_loso_fold_results.csv) | EXP09 | CC200 | 497 | Derived | `539afa592b37dd42c1651e81bac2d8c17c667a13ff80f4ca3c1f5a34efe3ea0a` |
 | [`results/exp09/classical_ml_canonical_results.csv`](../results/exp09/classical_ml_canonical_results.csv) | EXP09 | CC200 | 497 | Derived | `3b7fc43bfe42adffabb4a719787f24edca86d494620c7c7432e727131d021ec9` |
 | [`results/exp09/classical_ml_historical_results.csv`](../results/exp09/classical_ml_historical_results.csv) | EXP09 | CC200 | 497 | Historical | `076e6ddd68b3e9c3a586565cb1b98b52fe10cd6805e4ce099854143ec656d4eb` |

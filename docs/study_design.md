@@ -29,10 +29,9 @@ graph TD
         A4 --> A5["Exp 05: Dynamic State Discovery"]
     end
 
-    subgraph TrackB["Track B: Semi-Supervised & Quantum Graph Learning (Exp 06–08)"]
+    subgraph TrackB["Track B: Semi-Supervised & Quantum Graph Learning (Exp 06–07)"]
         direction TB
         B1["Exp 06: Semi-Supervised Pseudo-Labeling"] --> B2["Exp 07: Classical GCN vs Hybrid QGCNN"]
-        B3["Exp 08: Deep Volumetric & Temporal Baselines"]
     end
 
     subgraph TrackC["Track C: Cross-Site Generalization (Exp 09)"]
@@ -46,8 +45,8 @@ graph TD
 ### Track A — Dynamic Connectivity and Graph Analysis (Experiments 01–05)
 Focuses on temporal dynamics, topological graph characterization, scanner harmonization, and data-driven brain state discovery using the Craddock-200 (CC200) atlas with 190 active cortical/subcortical regions.
 
-### Track B — Semi-Supervised and Quantum Graph Classification (Experiments 06–08)
-Investigates self-training and ensemble pseudo-label generation on 955 subjects, evaluates an isotropic Classical GCN against a parameterized 6-qubit QGCNN on the AAL-116 atlas, and benchmarks independent 4D volumetric CNNs and temporal graph models.
+### Track B — Semi-Supervised and Quantum Graph Classification (Experiments 06–07)
+Investigates self-training and ensemble pseudo-label generation on 955 subjects and evaluates an isotropic Classical GCN against a parameterized 6-qubit QGCNN on the AAL-116 atlas. Exploratory 4D volumetric CNN and temporal graph notebooks (Exp 08) are archived under [`archive/exploratory_volumetric/`](../archive/exploratory_volumetric/).
 
 ### Track C — Independent Cross-Site Generalization (Experiment 09)
 Establishes an out-of-distribution generalization benchmark using 7-fold Leave-One-Site-Out cross-validation across 497 subjects from 7 scanner sites on the CC200 atlas, directly evaluating 42 classical ML configurations and 4 graph neural network families.
@@ -68,7 +67,7 @@ The ADHD-200 Sample comprises heterogeneous resting-state acquisitions across in
 - **Aligned Clean Cohort (Exp 06)**: 391 subjects with quality-verified phenotypic labels.
 - **Exp 07 Clean Subset**: 162 subjects verified as an exact prefix subset ($162 \subset 391$) of the aligned cohort, partitioned into 103 training, 26 validation, and 33 held-out test subjects (`seed=42`).
 - **Training Expansion Pool**: 713 subjects (positionally comprising 229 residual clean subjects from the 391 aligned cohort plus 484 genuine pseudo-labeled subjects from Exp 06 Procedure II) added exclusively to the training partition (816 training subjects, 875 accounted population).
-- **Exp 08 Populations**: 626 subjects for 4D volumetric CNNs ($99 \times 117 \times 95 \times 25$ volumes) and 764 subjects for temporal baseline models.
+- **Archived Exploratory Populations**: Exploratory volumetric 4D BOLD and temporal-graph baselines (Exp 08) are archived in [`archive/exploratory_volumetric/`](../archive/exploratory_volumetric/).
 
 ### Track C Cohort (CC200 Atlas, 190 ROIs)
 - **Evaluated Population**: 497 subjects across 7 international sites (prevalence: 43.46% ADHD, 56.54% TDC):
@@ -106,7 +105,6 @@ A core contribution of this repository's audited documentation is the explicit f
 | **Exp 05** | Craddock-200 | 190 | Dynamic Micro-States ($K=3$) | Mean Cluster Centroids | N/A | Discover recurring dynamic connectivity states, dwell times, and transitions. |
 | **Exp 06** | AAL-116 | 116 | Static FC Vector ($d=6670$) | N/A | Dense (1.0) | Expand training data via self-training (Procedure I) and ensemble pseudo-labeling. |
 | **Exp 07** | AAL-116 | 116 | Undirected Graph | $116 \text{ FC} + 1 \text{ Degree} = 117$ | 0.15 | Matched benchmark: Classical GCN vs 6-qubit Hybrid QGCNN on clean test set. |
-| **Exp 08** | AAL-116 / 4D | 116 / Voxel | 4D Tensors / Graph Sequence | Voxel / ROI Features | Variable | Benchmark volumetric 3D CNN, NeuroSTORM, and temporal graph baselines. |
 | **Exp 09** | Craddock-200 | 190 | Population Graph (top-10% pos) | 190 Connectivity Features | ~0.100 | Out-of-distribution generalization under 7-fold Leave-One-Site-Out (LOSO). |
 
 ---

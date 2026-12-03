@@ -20,14 +20,13 @@ For a detailed ledger of excluded large files, retained lightweight result table
 - **Cohort**: 764 unique subjects across 9 international acquisition centers (1,193 imaging acquisitions, 31,060 sliding temporal windows).
 - **Phenotypic Data**: Demographic manifest (`ADHD200_phenotypic.csv` / `master_cohort.csv`) with `subject_id`, `diagnosis` / `DX` (TDC vs ADHD, or binary 0/1), `site`, `age`, and `gender`. A 534-subject phenotypically complete subset is evaluated for behavioral and diagnosis association tests (Exp 03–05).
 
-### Track B — Semi-Supervised and Quantum Graph Classification (Experiments 06–08)
+### Track B — Semi-Supervised and Quantum Graph Classification (Experiments 06–07)
 - **Atlases & Modalities**:
   - Automated Anatomical Labeling (AAL-116) atlas for Exp 06–07.
-  - 4D functional BOLD NIfTI volumes ($99 \times 117 \times 95 \times T$) for volumetric 3D CNN and NeuroSTORM (Exp 08).
 - **Cohorts**:
   - Exp 06: 955 connectivity-available subjects partitioned into a 391-subject aligned clean cohort and 564 unlabeled subjects.
   - Exp 07: 162 clean-labeled subjects (proven prefix subset of the 391 aligned cohort) combined with a 713-subject training expansion pool (positionally comprising 229 residual clean subjects from the 391 cohort plus 484 genuine pseudo-labeled subjects from Exp 06 Procedure II). *Note: As documented in [`availability_and_exclusions.md`](availability_and_exclusions.md), these large training arrays are archived externally and not tracked in Git.*
-  - Exp 08: 626 volumetric subjects (4D fMRI) and 764 temporal subjects.
+- **Archived Exploratory Modalities**: Exploratory volumetric 4D BOLD ($99 \times 117 \times 95 \times T$) and temporal-graph materials (Exp 08) are archived under [`archive/exploratory_volumetric/`](../archive/exploratory_volumetric/).
 
 ### Track C — Independent Cross-Site Generalization (Experiment 09)
 - **Atlas**: CC200 atlas (190 ROIs).

@@ -139,16 +139,9 @@ Evaluation on the **33 held-out clean test subjects** under matched graph densit
 
 ---
 
-## 9. Experiment 08 — Volumetric and Temporal Baselines
+## 9. Experiment 08 — Volumetric and Temporal Baselines (Archived)
 
-Deep learning baselines evaluated on raw 4D functional BOLD volumes and temporal graph sequences:
-
-| Model Architecture | Input Modality | Evaluation Protocol | Test Accuracy | Test AUROC |
-| :--- | :--- | :--- | :--- | :--- |
-| **Lightweight 3D CNN** | 4D BOLD Voxel Volumes | Single Split | **76.19%** | **0.7316** |
-| **NeuroSTORM (Spatiotemporal)** | 4D BOLD Voxel Volumes | Single Split | **68.25%** | **0.6800** |
-| **NeuroSTORM (Spatiotemporal)** | 4D BOLD Voxel Volumes | 5-Fold Cross-Validation | **59.10%** | **0.5880** |
-| **Temporal GNN** | Windowed CC200 Graphs | Test Split | **54.43%** | **0.5534** |
+Exploratory volumetric 3D CNN, NeuroSTORM, and temporal graph baseline notebooks and outputs are archived outside the main three-track manuscript scope in [`archive/exploratory_volumetric/`](../archive/exploratory_volumetric/).
 
 ---
 

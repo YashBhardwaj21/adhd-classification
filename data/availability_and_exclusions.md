@@ -24,9 +24,9 @@ Due to file size quotas, institutional data governance, and long-term storage li
 | :--- | :--- | :--- | :--- |
 | **Raw 4D BOLD fMRI Scans** | All sites / `data/raw/` | > 120 GB | High-volume raw NIfTI files; subject to external distribution terms. |
 | **Craddock-200 Extracted Time Series** | Track A (`exp01`–`exp05`) | ~ 5 GB | Intermediate ROI time series; regenerated from preprocessed NIfTI files. |
-| **T1-Weighted Structural MRI Scans** | Track B (`exp08`) | ~ 40 GB | High-resolution anatomical scans; not required for functional connectome pipelines. |
+| **T1-Weighted Structural MRI Scans** | Archived exploratory (`archive/exploratory_volumetric/`) | ~ 40 GB | High-resolution anatomical scans; not required for functional connectome pipelines. |
 | **Exp 07 Combined Training Arrays** | `X_combined_full.npy`, `y_combined.npy`, `subjects_combined.npy` | > 50 MB | Historical combined training arrays (162 clean prefix + 713 training expansion pool consisting of 229 residual clean and 484 genuine pseudo-labeled subjects); archived externally. |
-| **Pretrained Deep Learning Checkpoints** | Exp 07 (`*.pth`), Exp 08 NeuroSTORM (`*.ckpt`) | ~ 2.5 GB | Binary checkpoint weights; full numerical test evaluations are preserved in results. |
+| **Pretrained Deep Learning Checkpoints** | Exp 07 (`*.pth`), Archived NeuroSTORM (`*.ckpt`) | ~ 2.5 GB | Binary checkpoint weights; full numerical test evaluations are preserved in results. |
 | **Intermediate Feature Parquets** | Exp 09 (historical internal names: `w1_pheno_features.parquet`, `w1_graph_features.parquet`) | ~ 150 MB | Intermediate extracted feature tables; upstream representation ledgers are retained in `results/exp09/`. |
 
 ---
@@ -51,7 +51,7 @@ All lightweight summary manifests, cross-validation tables, confusion matrices, 
 | **`results/exp06/exp06_verified_results.json`** | Exp 06 | Semi-supervised pseudo-labeling metrics (Procedure I: 552 labels, Procedure II: 484 labels). |
 | **`results/exp07/gcn_qgcnn_test_results.json`** | Exp 07 | Held-out test evaluation on 33 clean subjects for Classical GCN vs Quantum QGCNN. |
 | **`results/exp07/clean_cohort_lineage.csv`** | Exp 07 | Complete 391-subject lineage mapping demonstrating the 162-subject clean prefix subset. |
-| **`results/exp08/baseline_model_results.json`** | Exp 08 | Benchmark evaluation metrics for 3D CNN (76.19%), NeuroSTORM (59.10%), and Temporal GNN (54.43%). |
+| **`archive/exploratory_volumetric/results/baseline_model_results.json`** | Exp 08 (Archived) | Archived exploratory metrics for 3D CNN, NeuroSTORM, and Temporal GNN. |
 | **`results/exp09/gnn_loso_fold_results.csv`** | Exp 09 | Complete 7-fold Leave-One-Site-Out (LOSO) cross-validation results across 4 GNN architectures ($N=497$). |
 | **`results/exp09/classical_ml_canonical_results.csv`** | Exp 09 | Full 7-fold LOSO evaluation table for 42 classical ML baseline models across 6 feature representations. |
 | **`results/exp09/classical_ml_family_summary.csv`** | Exp 09 | Winning classical models and mean AUCs per feature representation family. |

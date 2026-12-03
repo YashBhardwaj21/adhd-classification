@@ -30,8 +30,7 @@ The study examines strictly defined subsets to address track-specific goals:
 2. **Track A Phenotypic Subset (Exp 03–05)**: 534 subjects with complete behavioral, phenotypic, and diagnostic records.
 3. **Track B Exp 06**: 955 connectivity-available subjects (391 aligned clean-labeled subjects + 564 unlabeled candidate subjects).
 4. **Track B Exp 07**: 162 clean-labeled subjects ($162 \subset 391$ aligned cohort) split into 103 train, 26 validation, and 33 held-out test subjects, combined with a 713-subject training expansion pool (consisting of the 229 residual clean subjects from the aligned cohort plus 484 genuine pseudo-labeled subjects from Exp 06 Procedure II) added strictly to the training partition (816 training subjects, 875 accounted population).
-5. **Track B Exp 08**: 626 subjects for 4D volumetric CNNs ($99 \times 117 \times 95 \times 25$ volumes) and 764 subjects for temporal models.
-6. **Track C Exp 09**: 497 subjects across 7 international scanner sites (KKI, NYU, NeuroIMAGE, OHSU, Peking_1, Peking_2, Peking_3) with static CC200 functional connectivity.
+5. **Track C Exp 09**: 497 subjects across 7 international scanner sites (KKI, NYU, NeuroIMAGE, OHSU, Peking_1, Peking_2, Peking_3) with static CC200 functional connectivity.
 
 ---
 
@@ -95,10 +94,10 @@ Additional edges with the highest absolute Pearson correlation $|r_{ij}|$ are it
 Edges retain their original signed correlation value $r_{ij} \in [-1, 1]$ stored as `edge_attr`.
 
 ### Null Models
-Degree- and weight-conserving signed network randomization adapted from the Brain Connectivity Toolbox (Rubinov & Sporns, 2011). Positive and negative edge weights and nodal strength sequences are preserved while topology is randomized.
+Sign- and strength-constrained weight redistribution implemented in [`src/exp02/signed_null_model.py`](../src/exp02/signed_null_model.py) (`null_model_und_sign_fixed`, `wei_freq = 0.1`), which preserves the observed positive and negative binary adjacency masks and redistributes positive and negative edge weights while conserving nodal strength sequences. In the production Exp 03 extraction pipeline (`PIPELINE_CONFIG` / `process_window()`), 10 null realizations (`FINAL_N_NULLS = 10`) are computed per window.
 
-### Rewiring Validation
-Iterative edge swaps ($I = 5 \times E$) implemented via Numba-accelerated edge rewiring ([`src/exp02/signed_edge_rewiring.py`](../src/exp02/signed_edge_rewiring.py)) to verify that observed network metrics deviate significantly from null expectations.
+### Standalone Rewiring Benchmark
+[`src/exp02/signed_edge_rewiring.py`](../src/exp02/signed_edge_rewiring.py) (`randmio_und_signed_fast`) provides a standalone Numba-accelerated signed edge-rewiring benchmark module.
 
 ### Output Artifacts
 - Primary notebook/source: [`notebooks/exp02/mst_proportional_graph_construction.ipynb`](../notebooks/exp02/mst_proportional_graph_construction.ipynb), [`notebooks/exp02/graph_metrics_null_model_validation.ipynb`](../notebooks/exp02/graph_metrics_null_model_validation.ipynb)
@@ -260,38 +259,29 @@ Trained with Adam optimizer ($\text{lr}=10^{-3}$, weight decay=$10^{-5}$, batch 
 
 ---
 
-## 12. Experiment 08 — Volumetric and Temporal Baselines
+## 12. Experiment 08 — Volumetric and Temporal Baselines (Archived)
 
-### 3D CNN (Lightweight Volumetric Architecture)
-3D spatial convolutional neural network processing 4D functional BOLD volumes ($99 \times 117 \times 95 \times 25$). Spatial 3D convolutions with residual downsampling and global average pooling directly classify voxel volumes.
-
-### NeuroSTORM (Spatiotemporal Architecture)
-Spatiotemporal deep learning architecture combining 3D spatial patch embeddings with temporal transformer attention across functional time frames. Evaluated under single split (68.25% accuracy) and 5-fold cross-validation (59.10% accuracy).
-
-### Temporal Graph Network
-Dynamic graph neural network incorporating windowed graph sequence inputs and GRU/LSTM recurrent message passing across consecutive temporal windows.
-
-### Output Artifacts
-- Primary notebook/source: [`notebooks/exp08/volumetric_3d_cnn.ipynb`](../notebooks/exp08/volumetric_3d_cnn.ipynb), [`notebooks/exp08/neurostorm_spatiotemporal_baseline.ipynb`](../notebooks/exp08/neurostorm_spatiotemporal_baseline.ipynb), [`notebooks/exp08/temporal_graph_learning.ipynb`](../notebooks/exp08/temporal_graph_learning.ipynb)
-- Primary configuration: N/A
-- Primary result artifact: [`results/exp08/baseline_model_results.json`](../results/exp08/baseline_model_results.json), [`results/exp08/neurostorm_evaluation_summary.png`](../results/exp08/neurostorm_evaluation_summary.png)
-- Reproducibility status: Category B (Requires external 4D BOLD fMRI volume sequences)
+Exploratory volumetric 3D CNN, NeuroSTORM, and temporal graph baseline notebooks, source files, and outputs are archived outside the main three-track manuscript scope in [`archive/exploratory_volumetric/`](../archive/exploratory_volumetric/).
 
 ---
 
 ## 13. Experiment 09 — LOSO Generalization Benchmark
 
 ### Cohort & Multi-Site Partitioning
-497 subjects across 7 international scanner sites (KKI, NYU, NeuroIMAGE, OHSU, Peking_1, Peking_2, Peking_3) parcellated with CC200 (190 ROIs). Evaluated under strict 7-fold Leave-One-Site-Out (LOSO) cross-validation where each site serves once as the unseen test fold.
+497 subjects across 7 international scanner sites (KKI, NYU, NeuroIMAGE, OHSU, Peking_1, Peking_2, Peking_3) parcellated with CC200 (190 ROIs). Evaluated under strict 7-fold Leave-One-Site-Out (LOSO) cross-validation where each site serves once as the unseen test fold. Both the classical ML and GNN benchmarks load unharmonized normalized CC200 FC matrices (`X_fc_norm.npy`, 497 subjects) and 3 phenotypic features (`Age`, `Gender`, `Handedness`); upstream representation-comparison summaries include both raw and ComBat-harmonized classical variants.
 
 ### Graph Construction & Edge Semantics
-- **Threshold**: Top-10% positive FC percentile threshold applied to upper-triangle signed Pearson correlation values:
-  $$\tau_{90} = \text{percentile}(\text{vech}(FC), 90)$$
-  $$\text{edge}_{ij} = \mathbf{1}\{FC_{ij} \ge \tau_{90}\}$$
-  Yields a mean graph density of $\rho = 0.10003$ with self-loops added to each node.
-- **Edge Weight Semantics**: Signed Pearson correlations are stored in `edge_attr`. In the main LOSO benchmark:
-  - **GCN** consumes these stored values as message-passing convolution weights (`edge_weight`).
-  - **GAT, GraphSAGE, and GIN** pass unweighted graph topology represented by `edge_index` without consuming `edge_attr` as message-passing weights.
+Exp 09 implements two distinct graph constructions:
+1. **Classical Graph Descriptors (`Graph_only` / `Graph_Phenotype`)**: Unweighted binary graphs thresholded at the 90th percentile of nonzero `|X_fc_norm|` entries without self-loops.
+2. **GNN Population Graphs**:
+   - **Threshold**: Top-10% positive FC percentile threshold applied to upper-triangle signed Pearson correlation values:
+     $$\tau_{90} = \text{percentile}(\text{vech}(FC), 90)$$
+     $$\text{edge}_{ij} = \mathbf{1}\{FC_{ij} \ge \tau_{90}\}$$
+     Yields a mean graph density of $\rho = 0.10003$ with self-loops added to each node.
+   - **Node Features**: 190-dimensional normalized FC row vectors (matrix diagonal retained in `build_pyg_data`).
+   - **Edge Weight Semantics**: Signed Pearson correlations are stored in `edge_attr`. In the main LOSO benchmark:
+     - **GCN** consumes these stored values as message-passing convolution weights (`edge_weight`).
+     - **GAT, GraphSAGE, and GIN** pass unweighted graph topology represented by `edge_index` without consuming `edge_attr` as message-passing weights.
 
 ### Historical Threshold Evidence
 The top-10% positive threshold was recovered from an exploratory 8-regime historical sweep (`none`, `top_5pct`, `top_10pct`, `top_15pct`, `top_20pct`, `abs_gt_0.2`, `abs_gt_0.25`, `abs_gt_0.3`) documented in [`results/exp09/threshold_sweep_graph_statistics.csv`](../results/exp09/threshold_sweep_graph_statistics.csv). The original producer code and formal decision rule were not retained; it is documented as a recovered historical operating point.

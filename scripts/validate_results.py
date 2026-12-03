@@ -178,19 +178,6 @@ def validate_exp07():
     print("  [OK] Exp 7 test results & cohort lineage verified (Classical: 0.7293 AUC, Quantum: 0.6429 AUC, N=33, 162 designated clean, 713 training expansion, 391 aligned, 484 genuine pseudo-labeled)")
 
 
-def validate_exp08():
-    print("Validating Experiment 8 (Volumetric & Temporal Baselines)...")
-    path = ROOT_DIR / "results/exp08/baseline_model_results.json"
-    assert path.exists(), f"Missing {path}"
-    with open(path) as f:
-        data = json.load(f)
-
-    assert np.isclose(data["models"]["Lightweight_3D_CNN"]["test_accuracy"], 0.7619, atol=1e-3)
-    assert np.isclose(data["models"]["NeuroSTORM"]["five_fold_accuracy_mean"], 0.591, atol=1e-3)
-    assert np.isclose(data["models"]["Temporal_Graph"]["test_accuracy"], 0.5443, atol=1e-3)
-    print("  [OK] Exp 8 baseline numbers verified (3D CNN: 76.19%, NeuroSTORM: 59.10%, Temporal: 54.43%)")
-
-
 def validate_exp09():
     print("Validating Experiment 9 (LOSO Population Graphs & Baselines)...")
     path = ROOT_DIR / "results/exp09/gnn_loso_fold_results.csv"
@@ -356,7 +343,6 @@ def main():
         validate_exp05()
         validate_exp06()
         validate_exp07()
-        validate_exp08()
         validate_exp09()
         validate_manifest_consistency()
         print("\nSummary of Validated Artifacts:")
@@ -367,7 +353,6 @@ def main():
         print("  Exp 05: Micro-state cluster metrics (K=3, State 0 dwell time 6.24 windows)")
         print("  Exp 06: Semi-supervised pseudo-labelling counts (Procedure I: 552, II: 484, 79 holdout metrics)")
         print("  Exp 07: Held-out test set performance (Classical AUC: 0.7293, Quantum AUC: 0.6429, N=33, 162 subset of 391)")
-        print("  Exp 08: Deep learning baseline accuracies (3D CNN: 76.19%, NeuroSTORM: 59.10%)")
         print("  Exp 09: LOSO 7-fold mean AUCs (GAT: 0.5752, SAGE: 0.5502, GCN: 0.5468, GIN: 0.5437, N=497, threshold sweep verified)")
         print("  Manifest: All registered evidence artifacts exist on disk")
         print("\nAll configured result checks passed.")

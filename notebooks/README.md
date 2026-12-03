@@ -15,9 +15,9 @@ This directory contains the computational research notebooks detailing the analy
 | **Exp 04** | [`exp04/combat_site_effects_harmonization.ipynb`](exp04/combat_site_effects_harmonization.ipynb) | CC200 | Cross-site empirical Bayes (neuroCombat) harmonization & topology preservation | Verified outputs retained |
 | **Exp 05** | [`exp05/dynamic_state_discovery.ipynb`](exp05/dynamic_state_discovery.ipynb) | CC200 | Dynamic brain micro-state discovery ($K=3$, ARI stability 0.995) & dwell biomarkers | Verified outputs retained |
 | **Exp 06** | [`exp06/semi_supervised_pseudolabeling.ipynb`](exp06/semi_supervised_pseudolabeling.ipynb) | AAL-116 | Semi-supervised pseudo-labeling (Procedure I self-training & Procedure II ensemble) | Verified outputs retained |
-| **Exp 08** | [`exp08/volumetric_3d_cnn.ipynb`](exp08/volumetric_3d_cnn.ipynb) | 4D BOLD | Volumetric 3D CNN deep learning baseline ($N=626$) | Verified outputs retained |
-| **Exp 08** | [`exp08/neurostorm_spatiotemporal_baseline.ipynb`](exp08/neurostorm_spatiotemporal_baseline.ipynb) | 4D BOLD | NeuroSTORM spatiotemporal foundation model 5-fold cross-validation | Verified outputs retained |
-| **Exp 08** | [`exp08/temporal_graph_learning.ipynb`](exp08/temporal_graph_learning.ipynb) | CC200 | Temporal dynamic connectome graph learning baseline ($N=764$) | Verified outputs retained |
+| **Exp 08 (Archived)** | [`volumetric_3d_cnn.ipynb`](../archive/exploratory_volumetric/volumetric_3d_cnn.ipynb) | 4D BOLD | Exploratory volumetric 3D CNN baseline | Archived in `archive/exploratory_volumetric/` |
+| **Exp 08 (Archived)** | [`neurostorm_spatiotemporal_baseline.ipynb`](../archive/exploratory_volumetric/neurostorm_spatiotemporal_baseline.ipynb) | 4D BOLD | Exploratory NeuroSTORM spatiotemporal baseline | Archived in `archive/exploratory_volumetric/` |
+| **Exp 08 (Archived)** | [`temporal_graph_learning.ipynb`](../archive/exploratory_volumetric/temporal_graph_learning.ipynb) | CC200 | Exploratory temporal graph learning baseline | Archived in `archive/exploratory_volumetric/` |
 | **Exp 09** | [`exp09/loso_classical_ml_baselines.ipynb`](exp09/loso_classical_ml_baselines.ipynb) | CC200 | 7-fold Leave-One-Site-Out classical ML benchmark (42 models across 6 families) | Verified outputs retained |
 | **Exp 09** | [`exp09/loso_gnn_population_graphs.ipynb`](exp09/loso_gnn_population_graphs.ipynb) | CC200 | 7-fold Leave-One-Site-Out population graph learning (GCN, GAT, GraphSAGE, GIN) | Verified outputs retained |
 

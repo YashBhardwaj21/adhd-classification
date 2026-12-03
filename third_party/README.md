@@ -5,7 +5,7 @@ This document records third-party packages, algorithms, and bundled code utilize
 ---
 
 ## 1. NeuroSTORM Spatio-Temporal Transformer
-- **Included File**: `src/exp08/neurostorm/neurostorm.py`
+- **Included File**: `archive/exploratory_volumetric/neurostorm/neurostorm.py` (archived)
 - **Upstream Project**: NeuroSTORM (CUHK-AIM-Group)
 - **Source**: https://github.com/CUHK-AIM-Group/NeuroSTORM
 - **License**: Apache License, Version 2.0 (Apache-2.0; see `LICENSES/Apache-2.0.txt`)

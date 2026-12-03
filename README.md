@@ -12,7 +12,7 @@ Code, experiment configurations, and lightweight result artifacts for:
 This study investigates resting-state functional connectomics, machine learning representations, and cross-site diagnostic generalizability using the international **ADHD-200 Sample**. The research is organized into three independent experimental tracks:
 
 - **Track A — Dynamic Connectivity and Graph Analysis (Experiments 01–05)**: Evaluates sliding-window functional connectivity stability, Minimum Spanning Tree (MST) graph construction, ComBat harmonization, and unsupervised micro-state discovery on the Craddock-200 (CC200) atlas.
-- **Track B — Semi-Supervised and Quantum Graph Classification (Experiments 06–08)**: Investigates pseudo-labeling, benchmarks an isotropic Classical GCN against a parameterized 6-qubit Hybrid Quantum GCNN (QGCNN) on the AAL-116 atlas, and assesses 4D volumetric CNNs.
+- **Track B — Semi-Supervised and Quantum Graph Classification (Experiments 06–07)**: Investigates pseudo-labeling and benchmarks an isotropic Classical GCN against a parameterized 6-qubit Hybrid Quantum GCNN (QGCNN) on the AAL-116 atlas. (Exploratory volumetric 3D CNN, NeuroSTORM, and temporal graph baselines are archived in [`archive/exploratory_volumetric/`](archive/exploratory_volumetric/).)
 - **Track C — Cross-Site Generalization (Experiment 09)**: Assesses out-of-distribution generalizability across 497 subjects from 7 clinical imaging centers under strict 7-fold Leave-One-Site-Out (LOSO) cross-validation.
 
 ---
@@ -28,7 +28,6 @@ This study investigates resting-state functional connectomics, machine learning 
 | **05** | Dynamic State Discovery | CC200 (190 ROIs) | 764 subjects / 1,193 acquisitions | Unsupervised $k$-means clustering ($K=3$) & dwell dynamics |
 | **06** | Semi-Supervised Pseudo-Labeling | AAL-116 (116 ROIs) | 955 subjects (391 clean) | Self-training ($\tau \ge 0.75$) vs 4-model ensemble consensus |
 | **07** | Classical GCN vs Hybrid QGCNN | AAL-116 (116 ROIs) | 162 clean + 713 expansion pool | Matched benchmark on 33 held-out test clean subjects |
-| **08** | Deep Learning Baselines | 4D BOLD / CC200 | 626 / 764 subjects | 3D CNN, NeuroSTORM spatiotemporal transformer, temporal GNN |
 | **09** | LOSO Cross-Site Generalization | CC200 (190 ROIs) | 497 subjects / 7 sites | 7-fold LOSO: 42 classical ML baselines & 4 GNN architectures |
 
 ---
@@ -44,7 +43,6 @@ This study investigates resting-state functional connectomics, machine learning 
 | **Exp 05** | 3 recurring micro-states; State 0 dominates dwell time | State 0 dwell time = **6.24 windows** (`dynamic_state_biomarkers.csv`) |
 | **Exp 06** | Pseudo-label augmentation improves holdout accuracy | Baseline **67.09%** $\to$ Augmented **72.15%** (`exp06_verified_results.json`) |
 | **Exp 07** | Matched GCN achieves higher observed AUC than 6-qubit QGCNN | Classical GCN: **0.7293 AUC** vs QGCNN: **0.6429 AUC** (`gcn_qgcnn_test_results.json`) |
-| **Exp 08** | 3D spatial CNN achieves strongest baseline accuracy | 3D CNN: **76.19%**, NeuroSTORM 5-fold: **59.10%** (`baseline_model_results.json`) |
 | **Exp 09** | Classical ML with phenotype achieves higher observed AUC than GNNs under LOSO | SVM (Graph+Pheno): **0.6493 AUC** vs GAT: **0.5752 AUC** (`gnn_loso_fold_results.csv`) |
 
 ---
@@ -53,8 +51,8 @@ This study investigates resting-state functional connectomics, machine learning 
 
 The repository categorizes execution reproducibility into three tiers:
 - **Category A (Fully Rerunnable)**: Experiments 01, 02, 03, 04, and 05 can be executed from repository code and public connectome inputs.
-- **Category B (Requires Excluded Intermediates)**: Experiments 06, 08, and 09 require unbundled intermediate arrays or 4D functional NIfTI volumes not distributed in the public repository.
-- **Category C (Archived)**: Experiment 07 preserves exact configurations and verified test metrics, while historical training arrays are archived externally.
+- **Category B (Requires Excluded Intermediates)**: Experiments 06 and 09 require unbundled intermediate arrays not distributed in the public repository.
+- **Category C (Archived)**: Experiment 07 preserves exact configurations and verified test metrics, while historical training arrays are archived externally. Exploratory volumetric and temporal-graph baselines (Exp 08) are archived in [`archive/exploratory_volumetric/`](archive/exploratory_volumetric/).
 
 Detailed conda environments, execution workflows, and verification steps are provided in [`docs/reproduction.md`](docs/reproduction.md).
 
@@ -83,6 +81,7 @@ Comprehensive scientific, technical, and forensic documentation is organized und
 
 ## Repository Structure
 
+- `archive/`: Archived exploratory volumetric and temporal-graph materials
 - `configs/`: Experiment configurations
 - `data/`: Data requirements and exclusion records
 - `docs/`: Methods, results, reproduction, provenance, and limitations

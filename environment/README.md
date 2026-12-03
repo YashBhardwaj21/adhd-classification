@@ -15,8 +15,8 @@ Due to distinct deep learning, quantum computing, and connectomics software stac
 | **Track C** | Exp 09 | Leave-One-Site-Out (LOSO) population graph learning & classical machine learning baselines | 3.12 | `torch==2.5.1`, `torch-geometric==2.8.0`, `scikit-learn==1.8.0`, `scipy==1.17.1` | [`track_c/requirements.txt`](track_c/requirements.txt) |
 
 > [!NOTE]
-> **Experiment 08 (NeuroSTORM / Volumetric Baselines)**:
-> The NeuroSTORM foundation model requires PyTorch 2.7.1, CUDA 12.6, and custom compilation for `causal-conv1d` (v1.5.0.post8) and `mamba-ssm` (v2.2.2). See [`docs/reproduction.md`](../docs/reproduction.md) for Docker setup instructions.
+> **Archived Exploratory Volumetric Baselines (`archive/exploratory_volumetric/`)**:
+> The archived NeuroSTORM foundation model notebooks require PyTorch 2.7.1, CUDA 12.6, and custom compilation for `causal-conv1d` (v1.5.0.post8) and `mamba-ssm` (v2.2.2). See [`docs/reproduction.md`](../docs/reproduction.md) for details.
 
 ---
 

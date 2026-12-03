@@ -19,12 +19,12 @@ Experiments whose source code, configurations, and verification routines are ful
 ### Category B — Requires Excluded Intermediates
 Experiments whose complete source code is preserved in the repository, but whose execution requires large intermediate arrays, raw 4D functional NIfTI volumes, or pretrained checkpoints that exceed Git quotas:
 - **Experiment 06**: Semi-supervised pseudo-labeling on the AAL-116 atlas (requires unbundled AAL-116 correlation arrays for 955 subjects).
-- **Experiment 08**: Volumetric 3D CNN, NeuroSTORM, and temporal graph baselines (requires external 4D functional BOLD NIfTI volumes).
-- **Experiment 09**: Leave-One-Site-Out (LOSO) cross-validation and baseline model evaluation (full evaluation tables are retained in `results/exp09/`; executing the notebook from scratch requires intermediate feature parquets not distributed in the public repository).
+- **Experiment 09**: Leave-One-Site-Out (LOSO) cross-validation and baseline model evaluation (full evaluation tables are retained in `results/exp09/`; executing the frozen notebooks end-to-end requires unbundled `X_fc_norm.npy`, `master_cohort.csv`, and intermediate feature parquets).
 
 ### Category C — Archived
 Experiments for which exact configurations and verified empirical test metrics are retained, but whose historical input arrays and checkpoints are archived externally, preventing end-to-end retraining from within the public Git tree:
-- **Experiment 07**: Classical GCN versus Quantum QGCNN benchmark ($N=33$ held-out test evaluation). Running `src/exp07/classical_models/run_gcn_experiment.py` or `src/exp07/quantum_models/run_qgcnn_experiment.py` without externally restoring the combined input arrays will raise an informative `FileNotFoundError`.
+- **Experiment 07**: Classical GCN versus Quantum QGCNN benchmark ($N=33$ held-out test evaluation). Running `src/exp07/classical_models/run_gcn_experiment.py` or `src/exp07/quantum_models/run_qgcnn_experiment.py` without externally restoring the combined input arrays (`X_combined_full.npy`, `y_combined.npy`, `subjects_combined.npy`) will raise an informative `FileNotFoundError`. `src/exp07/quantum_models/qgcnn_training.py` writes `quantum_history.json` and checkpoints, while the archived 33-subject held-out test metrics are stored in `results/exp07/gcn_qgcnn_test_results.json`.
+- **Archived Exploratory Volumetric Baselines (Exp 08)**: Archived in [`archive/exploratory_volumetric/`](../archive/exploratory_volumetric/) outside the main three-track manuscript scope.
 
 ---
 
@@ -34,7 +34,6 @@ Experiments for which exact configurations and verified empirical test metrics a
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | **Track A** | Exp 01–05 | 3.10–3.13 | $\ge 2.2.0$ | $\ge 2.5.0$ | N/A | `environment/track_a/requirements.txt` | CPU or Single GPU |
 | **Track B** | Exp 06–07 | 3.10–3.12 | 2.5.1+cu121 | 2.8.0 | 0.44.1 | `environment/track_b/requirements.txt` | NVIDIA GPU (CUDA 12.1) |
-| **Track B** | Exp 08 | 3.10–3.12 | 2.7.1+cu126 | N/A | N/A | `environment/track_b/requirements.txt` (NeuroSTORM env separate) | NVIDIA GPU (CUDA 12.6) |
 | **Track C** | Exp 09 | 3.10–3.12 | 2.5.1+cu121 | 2.8.0 | N/A | `environment/track_c/requirements.txt` | NVIDIA GPU (CUDA 12.1) |
 
 ---
@@ -48,7 +47,7 @@ Create an isolated conda or virtual environment for each track:
 pip install -r environment/track_a/requirements.txt
 ```
 
-### Track B (Experiments 06–07 Core & Exp 08)
+### Track B (Experiments 06–07)
 ```bash
 pip install -r environment/track_b/requirements.txt
 ```
@@ -73,15 +72,14 @@ Track A (Dynamic Connectomics)
   Step 5: notebooks/exp04/combat_site_effects_harmonization.ipynb
   Step 6: notebooks/exp05/dynamic_state_discovery.ipynb
 
-Track B (Semi-Supervised & Baselines)
+Track B (Semi-Supervised & Quantum Graph Learning)
   Step 7: notebooks/exp06/semi_supervised_pseudolabeling.ipynb
-  Step 8: notebooks/exp08/volumetric_3d_cnn.ipynb
-  Step 9: notebooks/exp08/neurostorm_spatiotemporal_baseline.ipynb
-  Step 10: notebooks/exp08/temporal_graph_learning.ipynb
+  Step 8: src/exp07/classical_models/run_gcn_experiment.py
+  Step 9: src/exp07/quantum_models/run_qgcnn_experiment.py
 
 Track C (Cross-Site Generalization Benchmark)
-  Step 11: notebooks/exp09/loso_classical_ml_baselines.ipynb
-  Step 12: notebooks/exp09/loso_gnn_population_graphs.ipynb
+  Step 10: notebooks/exp09/loso_classical_ml_baselines.ipynb
+  Step 11: notebooks/exp09/loso_gnn_population_graphs.ipynb
 ```
 
 ---
@@ -199,14 +197,14 @@ Original executed notebook output cells contain historical execution evidence, s
 
 | Artifact | Artifact Type | Status | Produced By | Required By | How Obtained / Regenerated |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| **ADHD-200 Raw NIfTI** | Raw Imaging Data | External | ADHD-200 Consortium | Exp 08 (Volumetric) | Download from [NITRC Portal](https://www.nitrc.org/projects/fcon_1000/) |
+| **ADHD-200 Raw NIfTI** | Raw Imaging Data | External | ADHD-200 Consortium | Archived Exploratory (`archive/exploratory_volumetric/`) | Download from [NITRC Portal](https://www.nitrc.org/projects/fcon_1000/) |
 | **Athena CC200 Timeseries** | Preprocessed Data | External | Athena Pipeline | Exp 01–05, Exp 09 | Download CC200 ROI timeseries from NITRC |
 | **Athena AAL-116 Timeseries** | Preprocessed Data | External | Athena Pipeline | Exp 06, Exp 07 | Download AAL-116 ROI timeseries from NITRC |
 | **`03_fc_matrices/*.npy`** | Intermediate Data | Regenerable | Exp 01 | Exp 02, Exp 09 | Run `notebooks/exp01/dynamic_fc_temporal_validation.ipynb` |
 | **`workflow2/v6/*.parquet`** | Intermediate Data | Regenerable | Exp 03 | Exp 04 | Run `notebooks/exp03/dynamic_graph_features_diagnosis_effects.ipynb` |
 | **`workflow2/v7/*.parquet`** | Intermediate Data | Regenerable | Exp 04 | Exp 05 | Run `notebooks/exp04/combat_site_effects_harmonization.ipynb` |
 | **`workflow2/v8/*.parquet`** | Intermediate Data | Regenerable | Exp 05 | Downstream Analysis | Run `notebooks/exp05/dynamic_state_discovery.ipynb` |
-| **NeuroSTORM MAE Checkpoint** | Model Weights | External | Foundation Model Pretraining | Exp 08 | Download via HuggingFace Hub / Zenodo to `data/checkpoints/` |
+| **NeuroSTORM MAE Checkpoint** | Model Weights | External | Foundation Model Pretraining | Archived Exploratory (`archive/exploratory_volumetric/`) | Download via HuggingFace Hub / Zenodo to `data/checkpoints/` |
 | **Classical GCN Checkpoint** | Model Weights | Historical / Unavailable | Exp 07 Training | Historical Inference | Retrain using `src/exp07/classical_models/run_gcn_experiment.py` |
 | **QGCNN Quantum Checkpoint** | Model Weights | Historical / Unavailable | Exp 07 Training | Historical Inference | Retrain using `src/exp07/quantum_models/run_qgcnn_experiment.py` |
 
@@ -225,9 +223,9 @@ The executable code and documentation reference the canonical repository filenam
 | | `(historical w2c_athena_2.ipynb)` | [`notebooks/exp04/combat_site_effects_harmonization.ipynb`](../notebooks/exp04/combat_site_effects_harmonization.ipynb) | Verified Present |
 | | `dynamic_transformer.ipynb` | [`notebooks/exp05/dynamic_state_discovery.ipynb`](../notebooks/exp05/dynamic_state_discovery.ipynb) | Verified Present |
 | | `exp06_semi_supervised_pseudolabeling.ipynb` | [`notebooks/exp06/semi_supervised_pseudolabeling.ipynb`](../notebooks/exp06/semi_supervised_pseudolabeling.ipynb) | Verified Present |
-| | `neuro.ipynb` | [`notebooks/exp08/volumetric_3d_cnn.ipynb`](../notebooks/exp08/volumetric_3d_cnn.ipynb) | Verified Present |
-| | `true_neuro.ipynb` | [`notebooks/exp08/neurostorm_spatiotemporal_baseline.ipynb`](../notebooks/exp08/neurostorm_spatiotemporal_baseline.ipynb) | Verified Present |
-| | `09_temporal_graph_learning.ipynb` | [`notebooks/exp08/temporal_graph_learning.ipynb`](../notebooks/exp08/temporal_graph_learning.ipynb) | Verified Present |
+| | `neuro.ipynb` | [`archive/exploratory_volumetric/volumetric_3d_cnn.ipynb`](../archive/exploratory_volumetric/volumetric_3d_cnn.ipynb) | Archived |
+| | `true_neuro.ipynb` | [`archive/exploratory_volumetric/neurostorm_spatiotemporal_baseline.ipynb`](../archive/exploratory_volumetric/neurostorm_spatiotemporal_baseline.ipynb) | Archived |
+| | `09_temporal_graph_learning.ipynb` | [`archive/exploratory_volumetric/temporal_graph_learning.ipynb`](../archive/exploratory_volumetric/temporal_graph_learning.ipynb) | Archived |
 | | `11_population_graph_learning.ipynb` | [`notebooks/exp09/loso_gnn_population_graphs.ipynb`](../notebooks/exp09/loso_gnn_population_graphs.ipynb) | Verified Present |
 | | `12_classical_ml_baseline.ipynb` | [`notebooks/exp09/loso_classical_ml_baselines.ipynb`](../notebooks/exp09/loso_classical_ml_baselines.ipynb) | Verified Present |
 | **Source Scripts** | `null_model_und_sign_fixed.py` | [`src/exp02/signed_null_model.py`](../src/exp02/signed_null_model.py) | Verified Present |
@@ -263,8 +261,8 @@ The executable code and documentation reference the canonical repository filenam
 | | `report.md` | [`results/exp07/experiment_report.md`](../results/exp07/experiment_report.md) | Verified Present |
 | | `clean_subjects_manifest.csv` | [`results/exp07/clean_cohort_lineage.csv`](../results/exp07/clean_cohort_lineage.csv) | Verified Present |
 | | `reported_run.json` | [`configs/exp07/experiment_configuration.json`](../configs/exp07/experiment_configuration.json) | Verified Present |
-| **Exp 08 Artifacts** | `exp08_verified_results.json` | [`results/exp08/baseline_model_results.json`](../results/exp08/baseline_model_results.json) | Verified Present |
-| | `neurostorm_true_results.png` | [`results/exp08/neurostorm_evaluation_summary.png`](../results/exp08/neurostorm_evaluation_summary.png) | Verified Present |
+| **Exp 08 (Archived)** | `exp08_verified_results.json` | [`archive/exploratory_volumetric/results/baseline_model_results.json`](../archive/exploratory_volumetric/results/baseline_model_results.json) | Archived |
+| | `neurostorm_true_results.png` | [`archive/exploratory_volumetric/results/neurostorm_evaluation_summary.png`](../archive/exploratory_volumetric/results/neurostorm_evaluation_summary.png) | Archived |
 | **Exp 09 Artifacts** | `(historical w1_canonical_model_summary.csv)` | [`results/exp09/classical_ml_canonical_results.csv`](../results/exp09/classical_ml_canonical_results.csv) | Verified Present |
 | | `(historical w1_family_winners.csv)` | [`results/exp09/classical_ml_family_summary.csv`](../results/exp09/classical_ml_family_summary.csv) | Verified Present |
 | | `(historical w1_model_summary.csv)` | [`results/exp09/classical_ml_historical_results.csv`](../results/exp09/classical_ml_historical_results.csv) | Verified Present |
