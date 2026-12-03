@@ -12,8 +12,8 @@ Code, experiment configurations, and lightweight result artifacts for:
 This study investigates resting-state functional connectomics, machine learning representations, and cross-site diagnostic generalizability using the international **ADHD-200 Sample**. The research is organized into three independent experimental tracks:
 
 - **Track A — Dynamic Connectivity and Graph Analysis (Experiments 01–05)**: Evaluates sliding-window functional connectivity stability, Minimum Spanning Tree (MST) graph construction, ComBat harmonization, and unsupervised micro-state discovery on the Craddock-200 (CC200) atlas.
-- **Track B — Semi-Supervised and Quantum Graph Classification (Experiments 06–07)**: Investigates pseudo-labeling and benchmarks an isotropic Classical GCN against a parameterized 6-qubit Hybrid Quantum GCNN (QGCNN) on the AAL-116 atlas. (Exploratory volumetric 3D CNN, NeuroSTORM, and temporal graph baselines are archived in [`archive/exploratory_volumetric/`](archive/exploratory_volumetric/).)
-- **Track C — Cross-Site Generalization (Experiment 09)**: Assesses out-of-distribution generalizability across 497 subjects from 7 clinical imaging centers under strict 7-fold Leave-One-Site-Out (LOSO) cross-validation.
+- **Track B — Semi-Supervised and Quantum Graph Classification (Experiments 06–07)**: Investigates pseudo-labeling and benchmarks an isotropic Classical GCN against a parameterized 6-qubit Hybrid Quantum GCNN (QGCNN) on the AAL-116 atlas.
+- **Track C — Cross-Site Generalization (Experiment 09)**: Assesses out-of-distribution generalizability across 497 subjects from 7 clinical imaging centers under strict 7-fold Leave-One-Site-Out (LOSO) cross-validation. (Exploratory volumetric analyses are archived in [`archive/exploratory_volumetric/`](archive/exploratory_volumetric/) outside the present manuscript scope; Track C retains `Experiment 09` as its repository identifier.)
 
 ---
 
@@ -52,7 +52,7 @@ This study investigates resting-state functional connectomics, machine learning 
 The repository categorizes execution reproducibility into three tiers:
 - **Category A (Fully Rerunnable)**: Experiments 01, 02, 03, 04, and 05 can be executed from repository code and public connectome inputs.
 - **Category B (Requires Excluded Intermediates)**: Experiments 06 and 09 require unbundled intermediate arrays not distributed in the public repository.
-- **Category C (Archived)**: Experiment 07 preserves exact configurations and verified test metrics, while historical training arrays are archived externally. Exploratory volumetric and temporal-graph baselines (Exp 08) are archived in [`archive/exploratory_volumetric/`](archive/exploratory_volumetric/).
+- **Category C (Archived)**: Experiment 07 preserves exact configurations and verified test metrics, while historical training arrays are archived externally.
 
 Detailed conda environments, execution workflows, and verification steps are provided in [`docs/reproduction.md`](docs/reproduction.md).
 

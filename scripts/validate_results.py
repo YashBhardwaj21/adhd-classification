@@ -75,6 +75,7 @@ def validate_exp03():
     assert len(s_df) == 169, f"Expected 169 temporal descriptor rows, got {len(s_df)}"
     assert s_df["feature"].nunique() == 169, f"Expected 169 unique descriptors, got {s_df['feature'].nunique()}"
     assert int(s_df["significant"].sum()) == 23, f"Expected 23 BH-FDR significant rows, got {int(s_df['significant'].sum())}"
+    assert int((s_df["p_adj"] < 0.05).sum()) == 23, "Expected 23 rows with p_adj < 0.05"
 
     print("  [OK] Exp 3 cross-site ANOVA and 169 temporal descriptor values verified")
 
@@ -190,8 +191,25 @@ def validate_exp09():
     path = ROOT_DIR / "results/exp09/gnn_loso_fold_results.csv"
     assert path.exists(), f"Missing {path}"
     df = pd.read_csv(path)
+    assert len(df) == 28, f"Expected 28 GNN LOSO fold rows (4 architectures x 7 sites), got {len(df)}"
+    assert df["Architecture"].nunique() == 4, "Expected 4 GNN architectures"
+    assert df["Test_Site"].nunique() == 7, "Expected 7 LOSO test sites"
 
+    # Validate GNN summary statistics match fold-level Mean AUC and sample SD (ddof=1)
+    gnn_sum_path = ROOT_DIR / "results/exp09/gnn_loso_summary_statistics.csv"
+    assert gnn_sum_path.exists(), f"Missing {gnn_sum_path}"
+    gs_df = pd.read_csv(gnn_sum_path).set_index("Architecture")
+    stds = df.groupby("Architecture")["AUC"].std(ddof=1)
     means = df.groupby("Architecture")["AUC"].mean()
+    for arch in ["GCN", "GAT", "SAGE", "GIN"]:
+        assert np.isclose(gs_df.loc[arch, "Mean_AUC"], means[arch], atol=1e-4), f"Summary Mean_AUC mismatch for {arch}"
+        assert np.isclose(gs_df.loc[arch, "Std_AUC"], stds[arch], atol=1e-4), f"Summary Std_AUC (ddof=1) mismatch for {arch}"
+
+    # Validate pairwise Wilcoxon test count
+    pair_path = ROOT_DIR / "results/exp09/gnn_loso_pairwise_tests.csv"
+    assert pair_path.exists(), f"Missing {pair_path}"
+    pair_df = pd.read_csv(pair_path)
+    assert len(pair_df) == 6, f"Expected 6 pairwise Wilcoxon comparisons, got {len(pair_df)}"
     assert np.isclose(means["GAT"], 0.575191, atol=1e-3), f"GAT mismatch: {means['GAT']}"
     assert np.isclose(means["SAGE"], 0.550201, atol=1e-3), f"SAGE mismatch: {means['SAGE']}"
     assert np.isclose(means["GCN"], 0.546837, atol=1e-3), f"GCN mismatch: {means['GCN']}"
@@ -206,14 +224,16 @@ def validate_exp09():
     assert canon_path.exists(), f"Missing {canon_path}"
     c_df = pd.read_csv(canon_path)
     assert len(c_df) == 42, f"Expected 42 canonical model rows, got {len(c_df)}"
+    assert (c_df["family"] == "Phenotype_NoIQ").sum() == 7, "Expected Phenotype_NoIQ preserved in 42-row canonical CSV"
     assert (c_df["n_folds"] == 7).all(), "All canonical rows must have n_folds=7"
 
     # Validate Exp09 35-row publication matrix
     supp35_path = ROOT_DIR / "results/exp09/supplementary/classical_ml_loso_matrix_35rows.csv"
     assert supp35_path.exists(), f"Missing {supp35_path}"
     s35_df = pd.read_csv(supp35_path)
+    expected_5_families = {"FC_Phenotype", "FC_only", "Graph_Phenotype", "Graph_only", "Phenotype_only"}
     assert len(s35_df) == 35, f"Expected 35 publication rows, got {len(s35_df)}"
-    assert s35_df["family"].nunique() == 5, f"Expected 5 families, got {s35_df['family'].nunique()}"
+    assert set(s35_df["family"].unique()) == expected_5_families, f"Family mismatch: {set(s35_df['family'].unique())}"
     assert (s35_df.groupby("family")["model"].nunique() == 7).all(), "Each family must have 7 models"
     assert (s35_df["family"] == "Phenotype_NoIQ").sum() == 0, "Phenotype_NoIQ must be excluded from 35-row matrix"
 

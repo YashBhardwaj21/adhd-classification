@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "If you use this codebase, experimental results, or methodology in your research, please cite it using the metadata below."
 title: "ADHD Classification from Resting-State fMRI: A Multi-Track Study of Dynamic Connectivity, Classical–Quantum Graph Learning, and Cross-Site Generalization"
-abstract: "Research code and experimental results evaluating dynamic resting-state functional connectivity, multi-site ComBat harmonization, classical and quantum graph convolutional networks, spatio-temporal baselines, and leave-one-site-out population graph learning across the ADHD-200 dataset."
+abstract: "Research code and experimental results evaluating dynamic resting-state functional connectivity, multi-site ComBat harmonization, classical and quantum graph convolutional networks, and leave-one-site-out population graph learning across the ADHD-200 dataset."
 version: "1.0.0"
 # Applies to original project code; bundled third-party components retain their own licenses.
 license: "MIT"

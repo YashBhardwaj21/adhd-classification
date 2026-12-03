@@ -17,14 +17,14 @@ Experiments whose source code, configurations, and verification routines are ful
 - **Experiment 05**: Unsupervised dynamic micro-state clustering and biomarker extraction.
 
 ### Category B — Requires Excluded Intermediates
-Experiments whose complete source code is preserved in the repository, but whose execution requires large intermediate arrays, raw 4D functional NIfTI volumes, or pretrained checkpoints that exceed Git quotas:
+Experiments whose complete source code is preserved in the repository, but whose execution requires large intermediate arrays or pretrained checkpoints that exceed Git quotas:
 - **Experiment 06**: Semi-supervised pseudo-labeling on the AAL-116 atlas (requires unbundled AAL-116 correlation arrays for 955 subjects).
 - **Experiment 09**: Leave-One-Site-Out (LOSO) cross-validation and baseline model evaluation (full evaluation tables are retained in `results/exp09/`; executing the frozen notebooks end-to-end requires unbundled `X_fc_norm.npy`, `master_cohort.csv`, and intermediate feature parquets).
 
 ### Category C — Archived
 Experiments for which exact configurations and verified empirical test metrics are retained, but whose historical input arrays and checkpoints are archived externally, preventing end-to-end retraining from within the public Git tree:
 - **Experiment 07**: Classical GCN versus Quantum QGCNN benchmark ($N=33$ held-out test evaluation). Running `src/exp07/classical_models/run_gcn_experiment.py` or `src/exp07/quantum_models/run_qgcnn_experiment.py` without externally restoring the combined input arrays (`X_combined_full.npy`, `y_combined.npy`, `subjects_combined.npy`) will raise an informative `FileNotFoundError`. `src/exp07/quantum_models/qgcnn_training.py` writes `quantum_history.json` and checkpoints, while the archived 33-subject held-out test metrics are stored in `results/exp07/gcn_qgcnn_test_results.json`.
-- **Archived Exploratory Volumetric Baselines (Exp 08)**: Archived in [`archive/exploratory_volumetric/`](../archive/exploratory_volumetric/) outside the main three-track manuscript scope.
+- **Archived Exploratory Volumetric Baselines (Exp 08)**: Exploratory volumetric analyses are archived in [`archive/exploratory_volumetric/`](../archive/exploratory_volumetric/) outside the present manuscript scope, and Track C retains `Experiment 09` as its repository identifier.
 
 ---
 
