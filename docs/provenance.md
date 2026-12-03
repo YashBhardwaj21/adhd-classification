@@ -61,7 +61,7 @@ Experiments 02 and 09 implement distinct graph pipelines that must not be confla
 | :--- | :--- | :--- |
 | **Pipeline Type** | Dynamic sliding-window connectomics | Static population graph classification |
 | **Parcellation** | Craddock-200 (190 ROIs) | Craddock-200 (190 ROIs) |
-| **Algorithm** | Kruskal MST + Proportional Thresholding (MST+PT) | Top-10% positive FC percentile thresholding |
+| **Algorithm** | Kruskal MST + Proportional Thresholding (MST+PT) | GNN: 90th-percentile signed upper-triangle normalized FC + self-loops; Classical: 90th-percentile nonzero $\|FC\|$ binary graph (no self-loops) |
 | **Distance Metric** | $d_{ij} = 1 - |r_{ij}|$ | $r_{ij} \ge \text{percentile}(r, 90)$ |
 | **Edge Density** | Exactly $\rho = 0.20$ ($E = 3,591$) | Mean $\rho = 0.10003$ |
 | **Connectedness** | Guaranteed 1 connected component | Variable at the production top-10% threshold; recovered sweep reports mean 1.314 components and approximately 80.5% connected graphs ([`results/exp09/threshold_sweep_graph_statistics.csv`](../results/exp09/threshold_sweep_graph_statistics.csv)) |
@@ -80,7 +80,7 @@ Systematic code and execution audits identified and corrected several discrepanc
 ### Experiment 02 & 03: Signed Null Model and Production Realizations
 - **Weight-Redistribution Null Model**: `src/exp02/signed_null_model.py` (`null_model_und_sign_fixed`) performs sign- and strength-constrained weight redistribution (`wei_freq = 0.1`) over the observed positive and negative binary adjacency masks. `src/exp02/signed_edge_rewiring.py` (`randmio_und_signed_fast`) is a standalone Numba-accelerated edge-rewiring benchmark module.
 - **Production Null Count**: The production Exp 03 extraction pipeline (`PIPELINE_CONFIG` / `process_window()` in `notebooks/exp03/dynamic_graph_features_diagnosis_effects.ipynb`) computes `FINAL_N_NULLS = 10` null realizations per window across 31,060 windows.
-- **Temporal Descriptor Tables**: `results/exp03/` stores the 11 canonical window/site summary descriptors (`dynamic_feature_statistics.csv`, `site_effect_anova.csv`) and the 764-subject summary (`subject_graph_feature_summary.csv`), while the 169 temporal-descriptor statistical evaluation resides in the executed outputs of `notebooks/exp05/dynamic_state_discovery.ipynb`.
+- **Temporal Descriptor Tables**: `results/exp03/` stores the 11 canonical window/site summary descriptors (`dynamic_feature_statistics.csv`, `site_effect_anova.csv`) and the 764-subject summary (`subject_graph_feature_summary.csv`). `results/exp03/supplementary/exp03_temporal_descriptors_169.csv` preserves the 30 individual temporal-descriptor rows printed in `notebooks/exp05/dynamic_state_discovery.ipynb` (Cell 24, including all 23 BH-FDR-significant rows).
 
 ### Experiment 04: Covariate Handling
 - Exp 04 statistical models use `site`, `Age`, `Gender` (mode-imputed for 1 missing subject across 764 subjects), and binary diagnosis (`label_binary` / `DIAGNOSIS`). `Handedness` is retained in the subject metadata table only and does not enter ComBat or statistical models.
@@ -99,7 +99,7 @@ Systematic code and execution audits identified and corrected several discrepanc
   1. Classical graph descriptors: unweighted binary graphs thresholded at the 90th percentile of nonzero `|X_fc_norm|` without self-loops.
   2. GNN population graphs: thresholded at the 90th percentile of signed upper-triangle `X_fc_norm` values with self-loops, 190-dim normalized FC node features (matrix diagonal retained in `build_pyg_data`), and stored signed `edge_attr` passed as `edge_weight` to GCN only (GAT, GraphSAGE, and GIN use unweighted `edge_index`).
 - **Standard Deviation Convention**: `results/exp09/gnn_loso_summary_statistics.csv` reports sample SD (`ddof=1`), whereas `configs/exp09/gnn_configuration.json` records population SD (`ddof=0`) alongside `paper_reported_std_auc` (`ddof=1`).
-- **Frozen Execution Records**: `notebooks/exp09/loso_classical_ml_baselines.ipynb` and `notebooks/exp09/loso_gnn_population_graphs.ipynb` are preserved as frozen historical execution records alongside the canonical tables in `results/exp09/`.
+- **Frozen Execution Records**: `notebooks/exp09/loso_classical_ml_baselines.ipynb` and `notebooks/exp09/loso_gnn_population_graphs.ipynb` are preserved as frozen historical execution records alongside the canonical tables in `results/exp09/` and the 35-row publication export in `results/exp09/supplementary/classical_ml_loso_matrix_35rows.csv`.
 
 ---
 
@@ -125,7 +125,7 @@ The following artifacts cannot be redistributed or reconstructed from the public
 
 ## 7. Retained Empirical Evidence Ledger
 
-The canonical artifact manifest ([`results/manifest.csv`](../results/manifest.csv)) indexes all 42 retained canonical results with exact SHA-256 cryptographic checksums:
+The canonical artifact manifest ([`results/manifest.csv`](../results/manifest.csv)) indexes all 41 retained canonical and supplementary results with exact SHA-256 cryptographic checksums:
 
 | Retained Artifact | Originating Experiment | Dataset / Atlas | Sample Size ($N$) | Evidentiary Status | SHA-256 Checksum |
 | :--- | :--- | :--- | :--- | :--- | :--- |
@@ -139,6 +139,7 @@ The canonical artifact manifest ([`results/manifest.csv`](../results/manifest.cs
 | [`results/exp03/dynamic_feature_statistics.csv`](../results/exp03/dynamic_feature_statistics.csv) | EXP03 | CC200 | 764 | Derived | `04d57c17e8618fc832582f3e164df9b4a391e82bf3be89c8d60359efdb91a674` |
 | [`results/exp03/site_effect_anova.csv`](../results/exp03/site_effect_anova.csv) | EXP03 | CC200 | 764 | Derived | `29edeaf561d3643dbec39bccbd5df284d18af6ecec4e22ec41dfe26a1e47ee35` |
 | [`results/exp03/subject_graph_feature_summary.csv`](../results/exp03/subject_graph_feature_summary.csv) | EXP03 | CC200 | 764 | Derived | `4ac20be39118594bbdaf4d6f388ca0589b83839ca6b6f258c2f6b0cdc7d6f375` |
+| [`results/exp03/supplementary/exp03_temporal_descriptors_169.csv`](../results/exp03/supplementary/exp03_temporal_descriptors_169.csv) | EXP03 | CC200 | 764 | Derived | `02cb2192001ec5c25942741213e21fc964f5386bbf997ebaa0396a43a67d1678` |
 | [`results/exp04/combat_harmonization_comparison.csv`](../results/exp04/combat_harmonization_comparison.csv) | EXP04 | CC200 | 764 | Derived | `18da724e353968e7e9997a8abebf27121143d621a73eaeeae254f5d4e348fa5f` |
 | [`results/exp04/site_prediction_combat_comparison.csv`](../results/exp04/site_prediction_combat_comparison.csv) | EXP04 | CC200 | 764 | Derived | `ceb3024ada226449f7c4b0327b0cd0c36bdee11f9f66de2f6db857511a9da37c` |
 | [`results/exp04/diagnosis_prediction_combat_comparison.csv`](../results/exp04/diagnosis_prediction_combat_comparison.csv) | EXP04 | CC200 | 764 | Derived | `7445f7928ca9855728e9fe0f4cabc89d9c4dce2aa88ffe90989a0537ecc9a002` |
@@ -168,6 +169,7 @@ The canonical artifact manifest ([`results/manifest.csv`](../results/manifest.cs
 | [`results/exp09/gnn_loso_summary_statistics.csv`](../results/exp09/gnn_loso_summary_statistics.csv) | EXP09 | CC200 | 497 | Historical | `7418c381bd946b8c36b52f4542d4df0f5c1b20539ed3706aae56eb7458167afe` |
 | [`results/exp09/gnn_loso_error_analysis.csv`](../results/exp09/gnn_loso_error_analysis.csv) | EXP09 | CC200 | 497 | Historical | `7d87a833b1b146d876113f96713427dda9a907d860584d9f2d7d9566f0f91f2d` |
 | [`results/exp09/exp09_verified_results.json`](../results/exp09/exp09_verified_results.json) | EXP09 | CC200 | 497 | Derived | `04919ab176839105a044ab44da3f46da87fc365fc1f37a49e85f7aa5ee6a0279` |
+| [`results/exp09/supplementary/classical_ml_loso_matrix_35rows.csv`](../results/exp09/supplementary/classical_ml_loso_matrix_35rows.csv) | EXP09 | CC200 | 497 | Derived | `40a588e61e42f2a1175fb7a5236404f637917890eebd4c42206d02ceb238a2ec` |
 
 ---
 
