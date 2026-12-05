@@ -23,12 +23,12 @@ This study investigates resting-state functional connectomics, machine learning 
 | :--- | :--- | :--- | :--- | :--- |
 | **01** | Dynamic FC Temporal Stability | CC200 (190 ROIs) | 764 subjects / 1,193 runs | Autocorrelation decay & Frobenius distance across lags 1–4 |
 | **02** | MST+PT Graph Construction | CC200 (190 ROIs) | 764 subjects / 31,060 windows | Connectedness & degree-conserving signed null rewiring |
-| **03** | Dynamic Graph Biomarkers | CC200 (190 ROIs) | 534 complete subjects | Welch $t$-tests with BH-FDR correction & cross-site ANOVA |
-| **04** | ComBat Scanner Harmonization | CC200 (190 ROIs) | 534 complete subjects | Site prediction accuracy & topology preservation |
+| **03** | Dynamic Graph Biomarkers | CC200 (190 ROIs) | 764 subjects / 31,060 windows (534 complete-case phenotypic subset) | Welch $t$-tests with BH-FDR correction & cross-site ANOVA |
+| **04** | ComBat Scanner Harmonization | CC200 (190 ROIs) | 764 subjects (534 complete-case phenotypic subset) | Site prediction accuracy & topology preservation |
 | **05** | Dynamic State Discovery | CC200 (190 ROIs) | 764 subjects / 1,193 acquisitions | Unsupervised $k$-means clustering ($K=3$) & dwell dynamics |
 | **06** | Semi-Supervised Pseudo-Labeling | AAL-116 (116 ROIs) | 955 subjects (391 clean) | Self-training ($\tau \ge 0.75$) vs 4-model ensemble consensus |
-| **07** | Classical GCN vs Hybrid QGCNN | AAL-116 (116 ROIs) | 162 clean + 713 expansion pool | Matched benchmark on 33 held-out test clean subjects |
-| **09** | LOSO Cross-Site Generalization | CC200 (190 ROIs) | 497 subjects / 7 sites | 7-fold LOSO: 42 historical classical ML configurations (35 distinct publication configurations across 5 feature families) & 4 GNN architectures |
+| **07** | Classical GCN vs Hybrid QGCNN | AAL-116 (116 ROIs) | 162 clean + 713 expansion pool | Exploratory shared-protocol comparison of classical GCN (5,522 parameters) and hybrid QGCNN (2,188 parameters) on the 33-subject clean test partition |
+| **09** | LOSO Cross-Site Generalization | CC200 (190 ROIs) | 497 subjects / 7 sites | 7-fold LOSO: 42 historical execution configurations; 35 distinct publication configurations across five feature families & 4 GNN architectures |
 
 ---
 

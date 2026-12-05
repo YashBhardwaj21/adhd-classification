@@ -49,7 +49,7 @@ Focuses on temporal dynamics, topological graph characterization, scanner harmon
 Investigates self-training and ensemble pseudo-label generation on 955 subjects and evaluates an isotropic Classical GCN against a parameterized 6-qubit QGCNN on the AAL-116 atlas. Exploratory 4D volumetric CNN and temporal graph notebooks (Exp 08) are archived under [`archive/exploratory_volumetric/`](../archive/exploratory_volumetric/).
 
 ### Track C — Independent Cross-Site Generalization (Experiment 09)
-Establishes an out-of-distribution generalization benchmark using 7-fold Leave-One-Site-Out cross-validation across 497 subjects from 7 scanner sites on the CC200 atlas, directly evaluating 42 classical ML configurations and 4 graph neural network families.
+Establishes an out-of-distribution generalization benchmark using 7-fold Leave-One-Site-Out cross-validation across 497 subjects from 7 scanner sites on the CC200 atlas, evaluating 42 historical execution configurations; 35 distinct publication configurations across five feature families and 4 graph neural network families.
 
 ---
 
@@ -60,7 +60,7 @@ The ADHD-200 Sample comprises heterogeneous resting-state acquisitions across in
 ### Track A Cohort (CC200 Atlas, 190 ROIs)
 - **Total Population**: 764 unique subjects across 9 sites (`KKI`, `NYU`, `NeuroIMAGE`, `OHSU`, `Peking_1`, `Peking_2`, `Peking_3`, `Pittsburgh`, `WashU`).
 - **Acquisitions & Windows**: 1,193 imaging runs yielding 31,060 temporal sliding windows ($W=30$ TRs, stride=5 TRs, 83.3% overlap).
-- **Phenotypic Analyses (Exp 03–05)**: Dynamic graph-metric and state discovery artifacts cover the full 764 subjects (31,060 windows); downstream clinical and behavioral analyses reference the 534 phenotypically complete subset across 8 sites.
+- **Phenotypic Analyses (Exp 03–05)**: Canonical Exp 03–05 tables and temporal-descriptor analyses cover the full 764-subject, 9-site cohort (1,193 acquisitions, 31,060 windows), while narrower complete-case phenotypic subset analyses reference 534 subjects across 8 sites.
 
 ### Track B Cohort (AAL-116 Atlas, 116 ROIs)
 - **Available Connectivity Population**: 955 subjects with AAL-116 time series.
@@ -71,13 +71,13 @@ The ADHD-200 Sample comprises heterogeneous resting-state acquisitions across in
 
 ### Track C Cohort (CC200 Atlas, 190 ROIs)
 - **Evaluated Population**: 497 subjects across 7 international sites (prevalence: 43.46% ADHD, 56.54% TDC):
-  - `NYU`: 216 subjects
+  - `NYU`: 93 subjects
   - `Peking_1`: 85 subjects
+  - `KKI`: 83 subjects
   - `OHSU`: 79 subjects
+  - `Peking_2`: 67 subjects
   - `NeuroIMAGE`: 48 subjects
-  - `Peking_2`: 37 subjects
-  - `KKI`: 22 subjects
-  - `Peking_3`: 10 subjects
+  - `Peking_3`: 42 subjects
 
 ---
 
@@ -104,7 +104,7 @@ A core contribution of this repository's audited documentation is the explicit f
 | **Exp 04** | Craddock-200 | 190 | Harmonized Sparse Graph | Topological Descriptors | 0.20 | Evaluate ComBat scanner harmonization on graph preservation and site bias. |
 | **Exp 05** | Craddock-200 | 190 | Dynamic Micro-States ($K=3$) | Mean Cluster Centroids | N/A | Discover recurring dynamic connectivity states, dwell times, and transitions. |
 | **Exp 06** | AAL-116 | 116 | Static FC Vector ($d=6670$) | N/A | Dense (1.0) | Expand training data via self-training (Procedure I) and ensemble pseudo-labeling. |
-| **Exp 07** | AAL-116 | 116 | Undirected Graph | $116 \text{ FC} + 1 \text{ Degree} = 117$ | 0.15 | Matched benchmark: Classical GCN vs 6-qubit Hybrid QGCNN on clean test set. |
+| **Exp 07** | AAL-116 | 116 | Undirected Graph | $116 \text{ FC} + 1 \text{ Degree} = 117$ | 0.15 | Exploratory shared-protocol comparison of classical GCN (5,522 parameters) and hybrid QGCNN (2,188 parameters) on the 33-subject clean test partition. |
 | **Exp 09** | Craddock-200 | 190 | Population Graph (top-10% pos) | 190 Connectivity Features | ~0.100 | Out-of-distribution generalization under 7-fold Leave-One-Site-Out (LOSO). |
 
 ---
@@ -136,8 +136,7 @@ The factual cohort and artifact lineage across the repository is illustrated bel
 ADHD-200 Full Release (N ~ 973)
   │
   ├── Athena Preprocessed CC200 Time Series (Track A & Track C)
-  │     ├── 764 subjects / 1,193 runs / 31,060 sliding windows (Exp 01–02)
-  │     ├── 534 phenotypically complete subjects (Exp 03–05)
+  │     ├── 764 subjects / 9 sites / 1,193 runs / 31,060 sliding windows (Exp 01–05; narrower 534-subject complete-case phenotypic subset)
   │     └── 497 subjects across 7 sites (Exp 09 LOSO Benchmark)
   │
   └── AAL-116 Preprocessed Connectomes (Track B)

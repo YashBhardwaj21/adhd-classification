@@ -26,8 +26,7 @@ All neuroimaging data originate from the **ADHD-200 Sample**:
 ## 3. Cohort Construction
 
 The study examines strictly defined subsets to address track-specific goals:
-1. **Track A (Exp 01–02)**: 764 subjects across 9 sites (1,193 acquisitions, 31,060 sliding windows).
-2. **Track A Phenotypic Subset (Exp 03–05)**: 534 subjects with complete behavioral, phenotypic, and diagnostic records.
+1. **Track A (Exp 01–05)**: 764 subjects across 9 sites (1,193 acquisitions, 31,060 sliding windows), with a narrower 534-subject complete-case phenotypic subset.
 3. **Track B Exp 06**: 955 connectivity-available subjects (391 aligned clean-labeled subjects + 564 unlabeled candidate subjects).
 4. **Track B Exp 07**: 162 clean-labeled subjects ($162 \subset 391$ aligned cohort) split into 103 train, 26 validation, and 33 held-out test subjects, combined with a 713-subject training expansion pool (consisting of the 229 residual clean subjects from the aligned cohort plus 484 genuine pseudo-labeled subjects from Exp 06 Procedure II) added strictly to the training partition (816 training subjects, 875 accounted population).
 5. **Track C Exp 09**: 497 subjects across 7 international scanner sites (KKI, NYU, NeuroIMAGE, OHSU, Peking_1, Peking_2, Peking_3) with static CC200 functional connectivity.
@@ -294,7 +293,7 @@ Four standard geometric deep learning architectures evaluated with identical exe
 - Graph Isomorphism Network (GIN, MLP $\epsilon$-learnable)
 
 ### Classical ML Baselines
-42 model configurations evaluating 7 classifiers (Elastic Net, Extra Trees, LightGBM, Logistic Regression, Random Forest, Support Vector Machine [SVM], XGBoost) across 6 feature representations:
+42 historical execution configurations; 35 distinct publication configurations across five feature families evaluating 7 classifiers (Elastic Net, Extra Trees, LightGBM, Logistic Regression, Random Forest, Support Vector Machine [SVM], XGBoost) across 6 historical feature-family evaluations (with `Phenotype_NoIQ` excluded from the 35-row publication matrix):
 1. `FC_only` ($d=17,955$)
 2. `FC_Phenotype` ($d=17,958$)
 3. `Graph_only` ($d=16$)
